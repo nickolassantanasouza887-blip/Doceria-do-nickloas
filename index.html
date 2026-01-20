@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Doceria Pro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🍫 Doceria Pro</h1>
+</header>
+
+<nav>
+  <button onclick="abrirTela('produtos')">Produtos</button>
+  <button onclick="abrirTela('vendas')">Nova Venda</button>
+  <button onclick="abrirTela('historico')">Histórico</button>
+</nav>
+
+<main>
+<section id="produtos" class="tela">
+  <h2>Produtos</h2>
+  <div class="form">
+    <input id="pNome" placeholder="Nome do produto">
+    <input id="pPreco" type="number" step="0.01" placeholder="Preço">
+    <input id="pCategoria" placeholder="Categoria">
+    <button onclick="addProduto()">Adicionar</button>
+  </div>
+  <ul id="listaProdutos"></ul>
+</section>
+
+<section id="vendas" class="tela hidden">
+  <h2>Nova Venda</h2>
+  <div class="form">
+    <select id="vProduto"></select>
+    <input id="vQtd" type="number" min="1" placeholder="Qtd">
+    <button onclick="addItem()">Adicionar Item</button>
+  </div>
+  <ul id="itensVenda"></ul>
+  <div class="total">Total: R$ <span id="totalVenda">0.00</span></div>
+  <div class="acoes">
+    <button class="cancelar" onclick="cancelarVenda()">Cancelar Venda</button>
+    <button class="finalizar" onclick="finalizarVenda()">Finalizar Venda</button>
+  </div>
+</section>
+
+<section id="historico" class="tela hidden">
+  <h2>Histórico de Vendas</h2>
+  <ul id="listaVendas"></ul>
+</section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
